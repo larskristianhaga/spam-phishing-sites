@@ -85,7 +85,7 @@ public class Helpers {
         var email = String.format(emailFormat, domain);
 
         var address = localFaker.address();
-        var internet = localFaker.internet();
+        var credentials = localFaker.credentials();
         var business = localFaker.business();
 
         return User.builder()
@@ -96,7 +96,7 @@ public class Helpers {
                 .postCode(address.zipCode())
                 .city(address.city())
                 .email(email)
-                .password(internet.password(true))
+                .password(credentials.password(true))
                 .phoneNumber(phoneNumber)
                 .idNumber(idNumber)
                 .creditCardNumber(card.getNumber())
